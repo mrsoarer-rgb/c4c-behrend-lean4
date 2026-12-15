@@ -1,0 +1,19 @@
+{
+  "challenge_module": "PalomarChallenge",
+  "solution_module": "PalomarSolution",
+  "theorem_names": [
+    "C4cBehrendTower.tower_domain_invariance",
+    "C4cBehrendTower.sigma_asymmetric_carry_exclusion",
+    "C4cBehrendTower.tower_no_carry_minus_one_three_ap",
+    "C4cBehrendTower.tower_height_potential_slice_no_three_ap_torus",
+    "C4cBehrendTower.tower_grid_slice_gives_integer_no_three_ap",
+    "C4cBehrendTower.tower_nonempty_all_dimensions",
+    "C4cBehrendTower.behrend_constant_exact_rational_log_bracket"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

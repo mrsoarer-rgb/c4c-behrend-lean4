@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# SPDX-License-Identifier: Apache-2.0
+version: v0.4
+project:
+  name: 3-AP-Freeness, Carry Exclusion, and Exact Log Bracket of the Sigma-Asymmetric Marked Torus Tower for the Behrend Constant (C_4c)
+  description: Standalone zero-Mathlib Lean 4.35.0 formalization of the complete combinatorial 3-AP-freeness engine and exact rational constant bracket for the sigma-asymmetric marked torus tower construction improving the Behrend constant upper bound to C_4c < 2.505332492. Directly defines NoThreeAP on Nat, exact rational torus arithmetic, the marked torus tower K_d(x, t, sigma, h), and geometric height potentials, proving domain invariance, Lemma 1 (sigma-asymmetric carry exclusion across all d >= 1), Lemma 2 (absence of carry -1 3-APs), Lemma 3 (height-potential 3-AP-freeness on all odd grids M = 2*m + 1 >= 3), base-(2*M) transfer into integer NoThreeAP subsets of {0, ..., (2*M)^d - 1}, nonemptiness for all d >= 1, and the exact rational atanh bracket 8 * log_2(8000000 / 4644147) < (2.505332491812)^2 < (2.505332492)^2. The companion 24,576-point piecewise-linear Lebesgue transfer-operator eigenfunction lower bound |K_d(0,0,1,0)| >= c * (4644147/8000000)^d is independently certified in
+    the companion Zenodo archive.
+  authors:
+  - name: Reid Ryo Kawane
+    orcid: 0009-0001-5616-7112
+    github: mrsoarer-rgb
+  responsible_maintainers:
+  - name: Reid Ryo Kawane
+    orcid: 0009-0001-5616-7112
+    github: mrsoarer-rgb
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.NT
+  - math.CO
+  - cs.LO
+  msc2020:
+  - 11B25
+  - 05D10
+  - 03B35
+  - 68V15
+sources:
+- title: A Sigma-Asymmetric Marked Torus Tower Improving the Behrend 3-AP Constant Below 2.505332492 (C_4c)
+  authors:
+  - name: Reid Ryo Kawane
+    orcid: 0009-0001-5616-7112
+  id: https://doi.org/10.5281/zenodo.25235911
+  type: original-proof
+  relationship: other
+  author_endorsement: participated
+  note: Formalizes the complete combinatorial 3-AP-freeness proof (domain invariance, Lemmas 1-3, base-(2*M) integer NoThreeAP transfer, nonemptiness for all d >= 1) and the exact rational atanh constant bracket of the companion Zenodo preprint (unrefereed). The separate 24,576-point piecewise-linear Lebesgue measure lower bound |K_d(0,0,1,0)| >= c * (4644147/8000000)^d is verified externally via exact rational interval arithmetic in the companion Zenodo archive.
+- title: 'Optimization Constants in Mathematics: C_4c (Behrend constant for 3-AP-free sets)'
+  authors:
+  - Terence Tao
+  id: https://github.com/teorth/optimizationproblems/blob/main/constants/4c.md
+  type: other
+  relationship: background
+  author_endorsement: not-contacted
+status:
+  scope: 'Complete standalone zero-Mathlib Lean 4.35.0 formalization of domain invariance, sigma-asymmetric carry exclusion (Lemma 1), no carry -1 3-APs (Lemma 2), odd-grid height-potential 3-AP-freeness (Lemma 3), end-to-end base-(2*M) integer NoThreeAP transfer for all d >= 1 and odd M >= 3, tower nonemptiness for all d >= 1, and the exact rational atanh Behrend constant bracket. Explicitly scoped: the companion 24,576-point piecewise-linear Lebesgue measure eigenfunction certificate |K_d(0,0,1,0)| >= c * (4644147/8000000)^d is verified outside Lean in the companion Zenodo archive (doi:10.5281/zenodo.25235911).'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - Classical.choice
+  - Quot.sound
+  - propext
+  main_results:
+  - declaration: C4cBehrendTower.tower_domain_invariance
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: C4cBehrendTower.sigma_asymmetric_carry_exclusion
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: C4cBehrendTower.tower_no_carry_minus_one_three_ap
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: C4cBehrendTower.tower_height_potential_slice_no_three_ap_torus
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: C4cBehrendTower.tower_grid_slice_gives_integer_no_three_ap
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: C4cBehrendTower.tower_nonempty_all_dimensions
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: C4cBehrendTower.behrend_constant_exact_rational_log_bracket
+    file: PalomarSolution.lean
+    sorry_count: 0
+    axioms: []
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: manual
+    prompting_notes: Reid Ryo Kawane discovered the sigma-asymmetric marked torus tower construction, directed the formalization architecture, and audited the Lean proofs and verification logs.
+  - method: agent
+    models:
+    - Gemini (Antigravity)
+    framework: Antigravity
+    tool_setup: Zero-Mathlib Lean 4.35.0 and lake comparator --paranoid across all 6 bundled kernels.
+  notes: AI-assisted formalization under human direction and audit; all 7 target theorems are mechanically verified with zero external imports, zero sorry, zero native_decide, and standard axioms only.
+review:
+  status: self-assessed
+  notes: Not externally peer reviewed. Mechanically verified locally via Lean 4.35.0 and lake comparator --paranoid across all 6 kernels (Lean default, Lean paranoid, lean4lean, nanoda, con-leche, con-ron).
