@@ -6,13 +6,9 @@ project:
   description: Standalone zero-Mathlib Lean 4.35.0 formalization of the complete combinatorial 3-AP-freeness engine and exact rational constant bracket for the sigma-asymmetric marked torus tower construction improving the Behrend constant upper bound to C_4c < 2.505332492. Directly defines NoThreeAP on Nat, exact rational torus arithmetic, the marked torus tower K_d(x, t, sigma, h), and geometric height potentials, proving domain invariance, Lemma 1 (sigma-asymmetric carry exclusion across all d >= 1), Lemma 2 (absence of carry -1 3-APs), Lemma 3 (height-potential 3-AP-freeness on all odd grids M = 2*m + 1 >= 3), base-(2*M) transfer into integer NoThreeAP subsets of {0, ..., (2*M)^d - 1}, nonemptiness for all d >= 1, and the exact rational atanh bracket 8 * log_2(8000000 / 4644147) < (2.505332491812)^2 < (2.505332492)^2. The companion 24,576-point piecewise-linear Lebesgue transfer-operator eigenfunction lower bound |K_d(0,0,1,0)| >= c * (4644147/8000000)^d is independently certified in
     the companion Zenodo archive.
   authors:
-  - name: Reid Ryo Kawane
-    orcid: 0009-0001-5616-7112
-    github: mrsoarer-rgb
+  - Reid Ryo Kawane
   responsible_maintainers:
-  - name: Reid Ryo Kawane
-    orcid: 0009-0001-5616-7112
-    github: mrsoarer-rgb
+  - Reid Ryo Kawane
   license: Apache-2.0
 classification:
   arxiv:
@@ -20,18 +16,17 @@ classification:
   - math.CO
   - cs.LO
   msc2020:
-  - 11B25
-  - 05D10
-  - 03B35
-  - 68V15
+  - "11B25"
+  - "05D10"
+  - "03B35"
+  - "68V15"
 sources:
 - title: A Sigma-Asymmetric Marked Torus Tower Improving the Behrend 3-AP Constant Below 2.505332492 (C_4c)
   authors:
-  - name: Reid Ryo Kawane
-    orcid: 0009-0001-5616-7112
+  - Reid Ryo Kawane
   id: https://doi.org/10.5281/zenodo.25235911
-  type: original-proof
-  relationship: other
+  type: preprint
+  relationship: formalizes
   author_endorsement: participated
   note: Formalizes the complete combinatorial 3-AP-freeness proof (domain invariance, Lemmas 1-3, base-(2*M) integer NoThreeAP transfer, nonemptiness for all d >= 1) and the exact rational atanh constant bracket of the companion Zenodo preprint (unrefereed). The separate 24,576-point piecewise-linear Lebesgue measure lower bound |K_d(0,0,1,0)| >= c * (4644147/8000000)^d is verified externally via exact rational interval arithmetic in the companion Zenodo archive.
 - title: 'Optimization Constants in Mathematics: C_4c (Behrend constant for 3-AP-free sets)'
