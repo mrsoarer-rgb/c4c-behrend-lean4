@@ -17,9 +17,9 @@ This Lean repository formally proves **every combinatorial, algebraic, and ratio
 4. `C4cBehrendTower.tower_height_potential_slice_no_three_ap_torus` — **Lemma 3** for all `d >= 1` and odd `M = 2*m + 1 >= 3`: every height-potential slice `F_rho(W) = R` (with `rho = 1/(5*M^2)`) of grid-aligned points in `K_d(st)` is 3-AP-free on the torus.
 5. `C4cBehrendTower.tower_grid_slice_gives_integer_no_three_ap` — **End-to-End Integer Transfer**: base-`(2*M)` encoding of any duplicate-free list of grid points in `K_d(0,0,1,0)` on a single height-potential slice produces a genuinely 3-AP-free subset `S` (`NoThreeAP S`) of `{0, ..., (2*M)^d - 1}` of identical cardinality.
 6. `C4cBehrendTower.tower_nonempty_all_dimensions` — Constructive nonemptiness of `K_d(0,0,1,0)` in every dimension `d >= 1` via `(1/6, ..., 1/6, 1/3)`.
-7. `C4cBehrendTower.behrend_constant_exact_rational_log_bracket` — Exact rational `atanh` bracket proving `8 * log_2(8000000 / 4644147) < (2.505332491812)^2 < (2.505332492)^2` and exact eigenvalue improvement `+67 / 200000000` over `[Gu2026]` (`14512951 / 25000000`).
+7. `C4cBehrendTower.behrend_constant_exact_rational_log_bracket` — Exact rational `atanh`-series inequality `8 * lnRecUb < (2.505332491812)^2 * lnTwoLb` with `(2.505332491812) < (2.505332492)` and exact eigenvalue difference `+67 / 200000000` between `4644147 / 8000000` and `[Gu2026]` (`14512951 / 25000000`). Because `Real.log` is not defined in zero-Mathlib Lean, linking `ln(8000000/4644147) <= lnRecUb` and `lnTwoLb <= ln 2` (to conclude `8 * log_2(8000000 / 4644147) < (2.505332492)^2`) is an informal calculus step outside Lean.
 
-The companion **24,576-point piecewise-linear Lebesgue transfer-operator eigenfunction lower bound** (`vol_d(K_d(0,0,1,0)) >= c * (4644147 / 8000000)^d`) is verified outside Lean via exact rational arithmetic in the companion Zenodo archive (`doi:10.5281/zenodo.25235911`).
+The companion **24,576-point piecewise-linear Lebesgue transfer-operator eigenfunction lower bound** (`vol_d(K_d(0,0,1,0)) >= c * (4644147 / 8000000)^d`), the `Real.log` Taylor-series bridge, and the resulting asymptotic bound on `C_4c` are verified outside Lean in the companion Zenodo archive (`doi:10.5281/zenodo.25235911`).
 
 ## Local Verification
 

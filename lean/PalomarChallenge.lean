@@ -333,7 +333,8 @@ theorem tower_no_carry_minus_one_three_ap (d : Nat) (hd : 1 ≤ d)
 /-- Lemma 3 (Height-Potential 3-AP-Freeness on Odd Grids, all d >= 1, all odd M >= 3):
     For any odd modulus M = 2*m + 1 >= 3 and geometric weight rho = 1 / (5 * M^2),
     any three points X, Y, Z in K_d(st) with grid differences in (1/M)*Z satisfying
-    X + Z = 2 * Y (mod 1) and equal height potential F_rho(W_X) = F_rho(W_Y) = F_rho(W_Z)
+    X + Z = 2 * Y (mod 1) and F_rho(W_X) + F_rho(W_Z) = 2 * F_rho(W_Y)
+    (in particular, any constant height-potential slice F_rho = R)
     must coincide modulo 1 (X = Z mod 1). -/
 theorem tower_height_potential_slice_no_three_ap_torus (d m : Nat) (hd : 1 ≤ d) (hm : 1 ≤ m)
     (st : TowerState) (hv : ValidState st)
@@ -377,9 +378,12 @@ theorem tower_nonempty_all_dimensions (d : Nat) (hd : 1 ≤ d) :
     ∃ P : Fin d → Q, InTower d rootState P := by
   sorry
 
-/-- Exact rational atanh certification of the Behrend constant upper bound
-    8 * log_2(8000000 / 4644147) < (2505332491812 / 10^12)^2 < (2505332492 / 10^9)^2
-    and strict eigenvalue dominance over [Gu2026] (14512951 / 25000000). -/
+/-- Exact rational atanh-series inequality
+    8 * lnRecUb < (2505332491812 / 10^12)^2 * lnTwoLb and (2505332491812 / 10^12) < (2505332492 / 10^9),
+    together with eigenvalue comparison lamRec - lamGu = 67 / 200000000.
+    Real.log is not defined in zero-Mathlib Lean; the Taylor-series bridge
+    ln(8000000 / 4644147) <= lnRecUb and lnTwoLb <= ln 2 (hence 8 * log_2(8000000 / 4644147) < c12^2)
+    is an informal calculus step outside Lean. -/
 theorem behrend_constant_exact_rational_log_bracket :
     let lamRec : Q := Q.mkPos 4644147 8000000 Q.pos_8000000
     let lamGu  : Q := Q.mkPos 14512951 25000000 Q.pos_25000000
